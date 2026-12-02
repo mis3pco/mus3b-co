@@ -308,11 +308,32 @@ html[data-theme="light"] .feedback-intro{color:#53647a}
 .scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none;will-change:auto}}
 
+
+/* Compact hamburger navigation */
+.nav{justify-content:space-between}
+.menu-toggle{width:46px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;flex:none}
+.menu-toggle span{width:19px;height:2px;border-radius:4px;background:var(--white);transition:transform .25s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;width:min(290px,calc(100vw - 32px));padding:17px;display:grid;gap:16px;border:1px solid var(--ios-stroke);border-top-color:var(--ios-highlight);border-radius:22px;background:rgba(20,22,26,.94);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 18px 48px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top;transition:opacity .2s,transform .2s,visibility .2s}
+.nav-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.nav-menu .links{display:grid;gap:4px;font-size:15px}
+.nav-menu .links a{padding:10px 12px;border-radius:12px}
+.nav-menu .links a:hover{background:rgba(255,255,255,.07)}
+.nav-menu .nav-controls{display:flex;gap:9px;padding-top:13px;border-top:1px solid var(--border)}
+html[data-theme="light"] .menu-toggle{border-color:rgba(31,86,150,.2);background:rgba(255,255,255,.8)}
+html[data-theme="light"] .menu-toggle span{background:#17385e}
+html[data-theme="light"] .nav-menu{background:rgba(248,251,255,.96);border-color:rgba(31,86,150,.2);box-shadow:0 18px 48px rgba(31,74,125,.16)}
+html[data-theme="light"] .nav-menu .links{color:#52657d}
+html[data-theme="light"] .nav-menu .links a:hover{background:rgba(31,105,190,.08)}
+@media(max-width:700px){.nav{gap:12px}.nav-menu{inset-inline-end:0}.nav-menu .links{font-size:14px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="nav"><a class="logo" href="#">Mus3p<span> co.</span></a><nav class="links"><a href="#about" data-en="About" data-ar="عني">About</a><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></nav><div class="nav-controls"><button class="lang theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span id="themeLabel" data-en="Blue" data-ar="أزرق">Blue</span></button><button class="lang" id="lang" aria-label="Switch language"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="langLabel">EN</span></button></div></header>
+<header class="nav"><a class="logo" href="#">Mus3p<span> co.</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button><div class="nav-menu" id="navMenu"><nav class="links"><a href="#about" data-en="About" data-ar="عني">About</a><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></nav><div class="nav-controls"><button class="lang theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span id="themeLabel" data-en="Blue" data-ar="أزرق">Blue</span></button><button class="lang" id="lang" aria-label="Switch language"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="langLabel">EN</span></button></div></div></header>
 <main>
 <div class="hero"><img class="hero-photo" src="Picsart_26-12-02_12-13-43-406.jpg" alt="Mus3p co portrait"><div class="eyebrow" data-en="Independent builder · Sudan" data-ar="مطوّر مستقل · السودان">Independent builder · Sudan</div><h1 data-en="Building useful things for the real world." data-ar="ببني حلول رقمية مفيدة للواقع.">Building useful things for the real world.</h1><p data-en="I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology." data-ar="أنا Mus3p co — مهتم بتطوير الويب، وبناء منتجات رقمية عملية، والأمن السيبراني. بحاول أحوّل مشاكل الحياة اليومية لحلول تقنية بسيطة ومفيدة.">I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology.</p><div class="actions"><a class="btn primary" href="#projects" data-en="Explore my work ↘" data-ar="شوف مشاريعي ↘">Explore my work ↘</a><a class="btn" href="https://github.com/mis3pco" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
 <section id="about"><h2 data-en="About" data-ar="من أنا">About</h2><p class="about" data-en="I enjoy identifying real needs and building straightforward digital experiences around them. My current work includes local marketplace and fuel-information ideas, while I continue learning and improving my skills through hands-on projects." data-ar="بهتم باكتشاف احتياجات الناس وبناء تجارب رقمية بسيطة حولها. شغلي الحالي فيه أفكار للسوق المحلي ومعلومات الوقود، وبواصل تطوير مهاراتي بالتجربة وتنفيذ المشاريع العملية.">I enjoy identifying real needs and building straightforward digital experiences around them. My current work includes local marketplace and fuel-information ideas, while I continue learning and improving my skills through hands-on projects.</p></section>
@@ -420,6 +441,19 @@ function applyLanguage(){
   document.getElementById('langLabel').textContent=current==='en'?'EN':'AR';
 }
 document.getElementById('lang').addEventListener('click',()=>{current=current==='en'?'ar':'en';applyLanguage();applyTheme(document.documentElement.dataset.theme||'dark');});
+
+
+const menuToggle=document.getElementById('menuToggle');
+const navMenu=document.getElementById('navMenu');
+function closeNavMenu(){navMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open menu');}
+menuToggle.addEventListener('click',()=>{
+  const opened=navMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(opened));
+  menuToggle.setAttribute('aria-label',opened?'Close menu':'Open menu');
+});
+navMenu.querySelectorAll('.links a').forEach(link=>link.addEventListener('click',closeNavMenu));
+document.addEventListener('click',event=>{if(!event.target.closest('.nav'))closeNavMenu();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavMenu();});
 
 const themeToggle=document.getElementById('themeToggle');
 const themeLabel=document.getElementById('themeLabel');
