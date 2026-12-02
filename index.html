@@ -243,6 +243,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 }
 
 
+/* Profile image and independent feedback cards */
+.hero-photo{display:block;width:148px;height:148px;object-fit:cover;border-radius:30px;border:1px solid rgba(255,255,255,.24);box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 0 7px rgba(255,255,255,.035);margin:0 0 28px}
+.feedback-choices{display:grid;gap:14px}
+.feedback-choice{overflow:hidden;border:1px solid var(--ios-stroke);border-top-color:var(--ios-highlight);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:var(--ios-blur);-webkit-backdrop-filter:var(--ios-blur);box-shadow:var(--shadow)}
+.feedback-choice summary{cursor:pointer;list-style:none;padding:19px 22px;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.feedback-choice summary::-webkit-details-marker{display:none}
+.feedback-choice summary:after{content:"＋";color:var(--yellow);font-size:22px;flex:none}
+.feedback-choice[open] summary:after{content:"−"}
+.feedback-choice .feedback-form{border:0;border-top:1px solid var(--border);border-radius:0;background:rgba(0,0,0,.12);box-shadow:none;padding:20px 22px}
+@media(max-width:700px){.hero-photo{width:126px;height:126px;border-radius:25px;margin-bottom:23px}.feedback-choice summary{font-size:15px;padding:17px}}
 /* Visitor feedback section */
 .feedback-intro{color:var(--gray);margin:-10px 0 22px}
 .feedback-form{display:grid;gap:15px;padding:clamp(20px,4vw,30px);border:1px solid var(--ios-stroke);border-top-color:var(--ios-highlight);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.03));backdrop-filter:var(--ios-blur);-webkit-backdrop-filter:var(--ios-blur);box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.05)}
@@ -259,7 +269,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 <div class="wrap">
 <header class="nav"><a class="logo" href="#">Mus3p<span> co.</span></a><nav class="links"><a href="#about" data-en="About" data-ar="عني">About</a><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></nav><button class="lang" id="lang" aria-label="Switch language"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="langLabel">EN</span></button></header>
 <main>
-<div class="hero"><div class="eyebrow" data-en="Independent builder · Sudan" data-ar="مطوّر مستقل · السودان">Independent builder · Sudan</div><h1 data-en="Building useful things for the real world." data-ar="ببني حلول رقمية مفيدة للواقع.">Building useful things for the real world.</h1><p data-en="I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology." data-ar="أنا Mus3p co — مهتم بتطوير الويب، وبناء منتجات رقمية عملية، والأمن السيبراني. بحاول أحوّل مشاكل الحياة اليومية لحلول تقنية بسيطة ومفيدة.">I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology.</p><div class="actions"><a class="btn primary" href="#projects" data-en="Explore my work ↘" data-ar="شوف مشاريعي ↘">Explore my work ↘</a><a class="btn" href="https://github.com/mis3pco" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+<div class="hero"><img class="hero-photo" src="Picsart_26-12-02_12-13-43-406.jpg" alt="Mus3p co portrait"><div class="eyebrow" data-en="Independent builder · Sudan" data-ar="مطوّر مستقل · السودان">Independent builder · Sudan</div><h1 data-en="Building useful things for the real world." data-ar="ببني حلول رقمية مفيدة للواقع.">Building useful things for the real world.</h1><p data-en="I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology." data-ar="أنا Mus3p co — مهتم بتطوير الويب، وبناء منتجات رقمية عملية، والأمن السيبراني. بحاول أحوّل مشاكل الحياة اليومية لحلول تقنية بسيطة ومفيدة.">I'm Mus3p co — an independent builder interested in web development, practical digital products and cybersecurity. I turn everyday problems into simple technology.</p><div class="actions"><a class="btn primary" href="#projects" data-en="Explore my work ↘" data-ar="شوف مشاريعي ↘">Explore my work ↘</a><a class="btn" href="https://github.com/mis3pco" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
 <section id="about"><h2 data-en="About" data-ar="من أنا">About</h2><p class="about" data-en="I enjoy identifying real needs and building straightforward digital experiences around them. My current work includes local marketplace and fuel-information ideas, while I continue learning and improving my skills through hands-on projects." data-ar="بهتم باكتشاف احتياجات الناس وبناء تجارب رقمية بسيطة حولها. شغلي الحالي فيه أفكار للسوق المحلي ومعلومات الوقود، وبواصل تطوير مهاراتي بالتجربة وتنفيذ المشاريع العملية.">I enjoy identifying real needs and building straightforward digital experiences around them. My current work includes local marketplace and fuel-information ideas, while I continue learning and improving my skills through hands-on projects.</p></section>
 <section id="projects"><h2 data-en="Selected projects" data-ar="مشاريع مختارة">Selected projects</h2><div class="grid">
 <article class="card"><h3 data-en="Where is the Fuel?" data-ar="البنزين وين؟">Where is the Fuel?</h3><p data-en="A Sudan-focused project concept to help people find fuel availability and useful station information." data-ar="مشروع سوداني لمساعدة الناس في معرفة توفر البنزين والوصول لمعلومات مفيدة عن محطات الوقود.">A Sudan-focused project concept to help people find fuel availability and useful station information.</p><a href="#fuel-coming-soon" onclick="showComingSoon(event)" data-en="Open app ↗" data-ar="افتح التطبيق ↗">Open app ↗</a></article>
@@ -273,13 +283,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 
 <section id="feedback">
 <h2 data-en="Share your thoughts" data-ar="شاركنا رأيك">Share your thoughts</h2>
-<div class="feedback-intro" data-en="Your message, feedback or experience means a lot. Tell me what you think." data-ar="رسالتك ورأيك وتجربتك بتهمني. احكي لينا رأيك.">Your message, feedback or experience means a lot. Tell me what you think.</div>
-<form class="feedback-form" id="feedbackForm">
-<div class="feedback-field"><label for="message" data-en="Have a message for Mus3p?" data-ar="عندك رسالة لمصعب؟">Have a message for Mus3p?</label><textarea id="message" rows="3" data-placeholder-en="Write your message here..." data-placeholder-ar="اكتب رسالتك هنا..." placeholder="Write your message here..."></textarea></div>
-<div class="feedback-field"><label for="aboutMus3p" data-en="Tell us about Mus3p" data-ar="احكي لينا عن مصعب">Tell us about Mus3p</label><textarea id="aboutMus3p" rows="3" data-placeholder-en="Share your thoughts..." data-placeholder-ar="شاركنا رأيك..." placeholder="Share your thoughts..."></textarea></div>
-<div class="feedback-field"><label for="experience" data-en="Have you worked with Mus3p before?" data-ar="هل سبق واتعاملت مع مصعب؟">Have you worked with Mus3p before?</label><textarea id="experience" rows="3" data-placeholder-en="Tell us about your experience..." data-placeholder-ar="احكي لينا عن تجربتك..." placeholder="Tell us about your experience..."></textarea></div>
-<button class="btn primary feedback-submit" type="submit" data-en="Send feedback via WhatsApp ↗" data-ar="أرسل رأيك عبر واتساب ↗">Send feedback via WhatsApp ↗</button>
-</form>
+<div class="feedback-intro" data-en="Choose one of the cards and share your message or experience." data-ar="اختار البطاقة المناسبة واحكي لينا رسالتك أو تجربتك.">Choose one of the cards and share your message or experience.</div>
+<div class="feedback-choices">
+<details class="feedback-choice"><summary data-en="Have a message for Mus3p?" data-ar="عندك رسالة لمصعب؟">Have a message for Mus3p?</summary><form class="feedback-form individual-feedback" data-question-en="Have a message for Mus3p?" data-question-ar="عندك رسالة لمصعب؟"><div class="feedback-field"><label data-en="Your message" data-ar="رسالتك">Your message</label><textarea required rows="4" data-placeholder-en="Write your message here..." data-placeholder-ar="اكتب رسالتك هنا..." placeholder="Write your message here..."></textarea></div><button class="btn primary feedback-submit" type="submit" data-en="Send message via WhatsApp ↗" data-ar="أرسل الرسالة عبر واتساب ↗">Send message via WhatsApp ↗</button></form></details>
+<details class="feedback-choice"><summary data-en="Tell us about Mus3p" data-ar="احكي لينا عن مصعب">Tell us about Mus3p</summary><form class="feedback-form individual-feedback" data-question-en="Tell us about Mus3p" data-question-ar="احكي لينا عن مصعب"><div class="feedback-field"><label data-en="Your thoughts" data-ar="رأيك">Your thoughts</label><textarea required rows="4" data-placeholder-en="Share your thoughts..." data-placeholder-ar="شاركنا رأيك..." placeholder="Share your thoughts..."></textarea></div><button class="btn primary feedback-submit" type="submit" data-en="Send feedback via WhatsApp ↗" data-ar="أرسل رأيك عبر واتساب ↗">Send feedback via WhatsApp ↗</button></form></details>
+<details class="feedback-choice"><summary data-en="Have you worked with Mus3p before? If yes, tell us about it" data-ar="هل سبق واتعاملت مع مصعب؟ لو نعم احكي لينا عنها">Have you worked with Mus3p before? If yes, tell us about it</summary><form class="feedback-form individual-feedback" data-question-en="Have you worked with Mus3p before? If yes, tell us about it" data-question-ar="هل سبق واتعاملت مع مصعب؟ لو نعم احكي لينا عنها"><div class="feedback-field"><label data-en="Tell us about your experience" data-ar="احكي لينا عن تجربتك">Tell us about your experience</label><textarea required rows="4" data-placeholder-en="Tell us about your experience..." data-placeholder-ar="احكي لينا عن تجربتك..." placeholder="Tell us about your experience..."></textarea></div><button class="btn primary feedback-submit" type="submit" data-en="Send your experience via WhatsApp ↗" data-ar="أرسل تجربتك عبر واتساب ↗">Send your experience via WhatsApp ↗</button></form></details>
+</div>
 </section>
 \n<section id="contact"><h2 data-en="Let's connect" data-ar="خلينا نتواصل">Let's connect</h2><div class="contactbox"><p data-en="Follow my work, projects and updates across these platforms." data-ar="تابع شغلي ومشاريعي وآخر التحديثات عبر منصات التواصل دي.">Follow my work, projects and updates across these platforms.</p><div class="social-grid">
 <a class="social-link" href="https://www.instagram.com/x_mus3p.co?jplx=dzh1NDlwb3c2amVk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.8-3a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg></span><span><span class="social-name" data-en="Instagram" data-ar="إنستغرام">Instagram</span><span class="social-detail" data-en="Personal account" data-ar="الحساب الشخصي">Personal account</span></span></a>
@@ -335,19 +344,16 @@ function applyLanguage(){
   document.getElementById('langLabel').textContent=current==='en'?'EN':'AR';
 }
 document.getElementById('lang').addEventListener('click',()=>{current=current==='en'?'ar':'en';applyLanguage();});
-document.getElementById('feedbackForm').addEventListener('submit',event=>{
-  event.preventDefault();
-  const labels=current==='ar'
-    ?['عندك رسالة لمصعب؟','احكي لينا عن مصعب','هل سبق واتعاملت مع مصعب؟']
-    :['Have a message for Mus3p?','Tell us about Mus3p','Have you worked with Mus3p before?'];
-  const values=['message','aboutMus3p','experience'].map(id=>document.getElementById(id).value.trim());
-  if(!values.some(Boolean)){
-    alert(current==='ar'?'اكتب لينا أي حاجة قبل الإرسال.':'Please write something before sending.');
-    return;
-  }
-  const body=labels.map((label,i)=>label+'\n'+(values[i]||'—')).join('\n\n');
-  const intro=current==='ar'?'رسالة من زائر موقع Mus3p co:':'A message from a Mus3p co website visitor:';
-  window.open('https://wa.me/249919210663?text='+encodeURIComponent(intro+'\n\n'+body),'_blank','noopener');
+document.querySelectorAll('.individual-feedback').forEach(form=>{
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const answer=form.querySelector('textarea').value.trim();
+    if(!answer)return;
+    const question=form.dataset['question'+(current==='ar'?'Ar':'En')];
+    const intro=current==='ar'?'رسالة من زائر موقع Mus3p co:':'A message from a Mus3p co website visitor:';
+    const body=intro+'\\n\\n'+question+'\\n'+answer;
+    window.open('https://wa.me/249919210663?text='+encodeURIComponent(body),'_blank','noopener');
+  });
 });
 
 </script>
