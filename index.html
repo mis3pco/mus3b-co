@@ -81,6 +81,15 @@ footer{padding:30px 0;color:var(--gray-dark);font-size:13px;display:flex;justify
 .skill-modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:white;font-size:20px;cursor:pointer}
 [dir=rtl] .skill-modal-card h3{margin:0 0 12px 35px}
 [dir=rtl] .skill-modal-close{right:auto;left:14px}
+
+/* Floating WhatsApp contact */
+.whatsapp-float{position:fixed;left:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:11px;padding:11px 17px 11px 13px;border:1px solid rgba(37,211,102,.42);border-radius:999px;background:rgba(12,22,16,.88);color:#fff;box-shadow:0 12px 35px rgba(0,0,0,.38),0 0 24px rgba(37,211,102,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.whatsapp-float:hover{transform:translateY(-4px);border-color:#25d366;box-shadow:0 15px 38px rgba(0,0,0,.42),0 0 28px rgba(37,211,102,.22)}
+.whatsapp-float svg{width:27px;height:27px;fill:#25d366;flex:none}
+.whatsapp-float strong{display:block;font-size:13px;line-height:1.35}
+.whatsapp-float small{display:block;color:#b9c9bf;font-size:11px;line-height:1.35}
+@media(max-width:480px){.whatsapp-float{left:13px;bottom:14px;padding:10px 14px 10px 11px;gap:8px}.whatsapp-float svg{width:24px;height:24px}.whatsapp-float strong{font-size:12px}.whatsapp-float small{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -105,6 +114,12 @@ footer{padding:30px 0;color:var(--gray-dark);font-size:13px;display:flex;justify
 <a class="social-link" href="https://x.com/go9ombiz" target="_blank" rel="noopener noreferrer" aria-label="X"><span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2zm-1.1 17.9h1.7L7.3 4H5.5l12.3 15.9z"/></svg></span><span><span class="social-name">X</span><span class="social-detail" data-en="Twitter · formerly" data-ar="تويتر سابقاً">Twitter · formerly</span></span></a>
 <a class="social-link" href="https://www.tiktok.com/@go9ombiz.shop?_r=1&_d=f2a883e6kh5cc8&sec_uid=MS4wLjABAAAAp4YYAv05Z8C7444MxBpCvcQqdWegCHDBLGtuY8ZuAd8uNYLM6J4g2H1xSyVQLbZS&share_author_id=7475822629997511685&sharer_language=en&source=h5_t&u_code=ej31jkg20062gj&timestamp=1796205002&user_id=7475822629997511685&sec_user_id=MS4wLjABAAAAp4YYAv05Z8C7444MxBpCvcQqdWegCHDBLGtuY8ZuAd8uNYLM6J4g2H1xSyVQLbZS&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7709630147087566644&share_link_id=a00b3b4d-94b7-472d-b3f3-1654f733091f&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb9716&social_share_type=5&enable_checksum=1" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.5v8.1a6.2 6.2 0 1 1-5.4-6.1v3.2a3.1 3.1 0 1 0 2.2 3V2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2z"/></svg></span><span><span class="social-name">TikTok</span><span class="social-detail" data-en="Videos & updates" data-ar="الفيديوهات والتحديثات">Videos & updates</span></span></a>
 </div></div></section>
+
+
+<a class="whatsapp-float" href="https://wa.me/249919210663" target="_blank" rel="noopener noreferrer" aria-label="Contact me on WhatsApp at 0919210663">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+<span><strong data-en="Chat on WhatsApp" data-ar="راسلني واتساب">Chat on WhatsApp</strong><small>0919210663</small></span>
+</a>
 
 <div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle"><div class="skill-modal-card"><button class="skill-modal-close" id="skillModalClose" type="button" aria-label="Close">×</button><h3 id="skillModalTitle"></h3><p id="skillModalText"></p></div></div>
 </main><footer><span>© <span id="year"></span> Mus3p co</span><span data-en="Designed with purpose." data-ar="تصميم بهدف ومعنى.">Designed with purpose.</span></footer>
