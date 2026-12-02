@@ -90,6 +90,18 @@ footer{padding:30px 0;color:var(--gray-dark);font-size:13px;display:flex;justify
 .whatsapp-float small{display:block;color:#b9c9bf;font-size:11px;line-height:1.35}
 @media(max-width:480px){.whatsapp-float{left:13px;bottom:14px;padding:10px 14px 10px 11px;gap:8px}.whatsapp-float svg{width:24px;height:24px}.whatsapp-float strong{font-size:12px}.whatsapp-float small{font-size:10px}}
 
+
+/* Inline skill explanations */
+.skill-list{align-items:flex-start}
+.skill-detail{flex:0 0 100%;width:100%;box-sizing:border-box;margin:2px 0 5px;padding:13px 15px;border:1px solid rgba(245,196,0,.25);border-radius:13px;background:rgba(245,196,0,.065);color:var(--gray);font-size:13px;line-height:1.85;animation:skillReveal .22s ease both}
+.skill-item[aria-expanded="true"]{border-color:rgba(245,196,0,.65);background:rgba(245,196,0,.13);color:var(--yellow)}
+@keyframes skillReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+/* Remove the blue tap flash on touch devices throughout the page */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],input,textarea,select{ -webkit-tap-highlight-color:transparent }
+button:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -121,21 +133,32 @@ footer{padding:30px 0;color:var(--gray-dark);font-size:13px;display:flex;justify
 <span><strong data-en="Chat on WhatsApp" data-ar="راسلني واتساب">Chat on WhatsApp</strong><small>0919210663</small></span>
 </a>
 
-<div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle"><div class="skill-modal-card"><button class="skill-modal-close" id="skillModalClose" type="button" aria-label="Close">×</button><h3 id="skillModalTitle"></h3><p id="skillModalText"></p></div></div>
 </main><footer><span>© <span id="year"></span> Mus3p co</span><span data-en="Designed with purpose." data-ar="تصميم بهدف ومعنى.">Designed with purpose.</span></footer>
 </div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
-const skillModal=document.getElementById('skillModal');
-const skillModalTitle=document.getElementById('skillModalTitle');
-const skillModalText=document.getElementById('skillModalText');
-function closeSkillModal(){skillModal.classList.remove('open');}
-document.querySelectorAll('.skill-item').forEach(item=>item.addEventListener('click',()=>{skillModalTitle.textContent=item.dataset['title'+(current==='ar'?'Ar':'En')]||item.textContent;skillModalText.textContent=item.dataset[current+'Detail'];skillModal.classList.add('open');}));
-document.getElementById('skillModalClose').addEventListener('click',closeSkillModal);
-skillModal.addEventListener('click',event=>{if(event.target===skillModal)closeSkillModal();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSkillModal();});
+let activeSkillItem=null;
+function closeSkillDetails(){
+  document.querySelectorAll('.skill-detail').forEach(detail=>detail.remove());
+  document.querySelectorAll('.skill-item[aria-expanded="true"]').forEach(item=>item.setAttribute('aria-expanded','false'));
+  activeSkillItem=null;
+}
+function showSkillDetails(item){
+  if(activeSkillItem===item){closeSkillDetails();return;}
+  closeSkillDetails();
+  const detail=document.createElement('div');
+  detail.className='skill-detail';
+  detail.textContent=item.dataset[current+'Detail']||'';
+  item.insertAdjacentElement('afterend',detail);
+  item.setAttribute('aria-expanded','true');
+  activeSkillItem=item;
+}
+document.querySelectorAll('.skill-item').forEach(item=>{
+  item.setAttribute('aria-expanded','false');
+  item.addEventListener('click',()=>showSkillDetails(item));
+});
 function showComingSoon(event){event.preventDefault();alert(current==='ar'?'لسه قيد التطوير، حيكون متاح قريباً بإذن الله.':'Still under development. It will be available soon, God willing.');}
-let current='en';document.getElementById('lang').addEventListener('click',()=>{current=current==='en'?'ar':'en';document.documentElement.lang=current;document.documentElement.dir=current==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[current]);document.getElementById('langLabel').textContent=current==='en'?'EN':'AR';});
+let current='en';document.getElementById('lang').addEventListener('click',()=>{current=current==='en'?'ar':'en';document.documentElement.lang=current;document.documentElement.dir=current==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[current]);if(activeSkillItem){const detail=activeSkillItem.nextElementSibling;if(detail&&detail.classList.contains('skill-detail'))detail.textContent=activeSkillItem.dataset[current+'Detail']||'';}document.getElementById('langLabel').textContent=current==='en'?'EN':'AR';});
 </script>
 </body></html>
